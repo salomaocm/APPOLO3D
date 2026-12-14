@@ -1,0 +1,29 @@
+name: Gerar chave do Android
+
+# Rode UMA vez. Cria a chave que assina o APK e a entrega num arquivo compactado
+# (artefato) que só quem tem acesso ao repositório consegue baixar.
+# A MESMA chave precisa ser usada em todas as versões: com outra chave, o Android
+# não deixa atualizar o app por cima e os dados do aparelho se perderiam.
+on:
+  workflow_dispatch:
+
+jobs:
+  chave:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Gerar
+        run: |
+          mkdir chave
+          SENHA=$(openssl rand -hex 12)
+          keytool -genkeypair -keystore chave/appolo.jks -alias appolo -keyalg RSA -keysize 2048 -validity 36500 \
+            -storepass "$SENHA" -keypass "$SENHA" \
+            -dname "CN=Appolo Propostas 3D, O=Carneiro Edificacoes e Instalacoes, L=Santaluz, ST=BA, C=BR"
+          base64 -w0 chave/appolo.jks > chave/ANEXAR_NO_SECRET_ANDROID_KEYSTORE_BASE64.txt
+          echo -n "$SENHA" > chave/ANEXAR_NO_SECRET_ANDROID_KEYSTORE_PASSWORD.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chave-android-GUARDE-COM-SEGURANCA
+          path: chave/
+          retention-days: 3
