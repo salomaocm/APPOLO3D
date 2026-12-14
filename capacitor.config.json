@@ -1,0 +1,12 @@
+{
+  "appId": "br.com.carneiro.appolo",
+  "appName": "Appolo Propostas 3D",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

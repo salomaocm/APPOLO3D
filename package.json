@@ -1,0 +1,48 @@
+{
+  "name": "appolo-propostas-3d",
+  "productName": "Appolo Propostas 3D",
+  "version": "3.12.0",
+  "description": "Propostas de energia solar (on-grid, híbrido e off-grid) para Carneiro Edificações e Instalações",
+  "author": "Carneiro Edificações e Instalações",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "prepare-www": "node scripts/prepare.js",
+    "electron": "node scripts/prepare.js && electron .",
+    "dist:win": "node scripts/prepare.js && electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/browser": "6.0.5",
+    "@capacitor/core": "6.2.1",
+    "@capacitor/filesystem": "6.0.4",
+    "@capacitor/share": "6.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1",
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "br.com.carneiro.appolo",
+    "productName": "Appolo Propostas 3D",
+    "copyright": "Carneiro Edificações e Instalações",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["electron/**", "www/**", "package.json"],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Appolo Propostas 3D"
+    },
+    "artifactName": "Appolo-Propostas-3D-${version}-${os}-${arch}.${ext}"
+  }
+}
